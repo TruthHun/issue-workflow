@@ -1,6 +1,6 @@
 # Issue Workflow
 
-Issue Workflow is a Codex Skill for one-time, user-driven GitHub and Gitee Issue workflows. It can list and inspect Issues, analyze a selected Issue against a local checkout, and optionally guide a confirmed repair.
+Issue Workflow is a portable Skill for compatible AI agents and automation hosts. It supports one-time, user-driven GitHub and Gitee Issue workflows: listing and inspecting Issues, analyzing a selected Issue against a local checkout, and optionally guiding a confirmed repair.
 
 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
@@ -16,13 +16,15 @@ This Skill is for one-time workflows. It does not poll, schedule jobs, run webho
 
 ## Install and invoke
 
-Place the `issue-workflow/` directory in your Codex skills directory, preserving its `SKILL.md`, `agents/`, `references/`, and `scripts/` files. Then invoke it with:
+Register the `issue-workflow/` directory as a Skill in your host, preserving its `SKILL.md`, `agents/`, `references/`, and `scripts/` files. Use the host's Skill invocation mechanism; hosts that support `$name` syntax can invoke it with:
 
 ```text
 $issue-workflow
 ```
 
 The Skill confirms the platform and repository before Issue operations. If the repository is not provided, it first inspects the current Git remote and asks for confirmation.
+
+The core workflow is host-neutral Markdown. The bundled API helper can also be run directly from a shell, without a Skill host.
 
 ## Confirmation policy
 
@@ -56,12 +58,23 @@ Token environment variables:
 
 Use `--token-env` when a different environment variable is required.
 
+Token permissions:
+
+- The token must have read/write access to Issues and Issue comments so the Skill can support both read operations and confirmed writes.
+- For Gitee, enable `issues` and `notes` with both read and write permissions. `issues` covers Issues; `notes` covers Issue comments and discussion notes.
+- For a GitHub fine-grained personal access token, select the target repository, then choose `Repository permissions → Issues → Read and write`. Issue comments use the same Issues permission.
+- For a GitHub classic personal access token, use the `repo` scope for private repositories or `public_repo` for public repositories.
+
+See [GitHub's official fine-grained token permission reference](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens) for endpoint-level details.
+
+Read-only permissions are sufficient only for read-only workflows and cannot support updates, comments, or Issue creation.
+
 ## Repository layout
 
 ```text
 issue-workflow/
 ├── SKILL.md                  # Skill instructions and confirmation gates
-├── agents/openai.yaml        # Agent display metadata and default prompt
+├── agents/openai.yaml        # Optional OpenAI-compatible agent metadata
 ├── references/               # Provider notes and reply templates
 └── scripts/                  # Issue API adapter and offline tests
 ```

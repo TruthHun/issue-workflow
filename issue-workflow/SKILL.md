@@ -94,7 +94,7 @@ When the user's message is clearly a new requirement or defect but does not iden
 Use `scripts/issue_api.py`; never put a token in a URL:
 
 ```bash
-python3 /Users/truthhun/.codex/skills/issue-workflow/scripts/issue_api.py \
+python3 scripts/issue_api.py \
   list --provider gitee --repo truthhun/example \
   --assignee USER --labels bug,enhancement --milestone MILESTONE \
   --state open --max-issues 20
@@ -104,6 +104,8 @@ Token environment variables:
 
 - GitHub: default `GITHUB_TOKEN`; override with `--token-env`.
 - Gitee: default `GITEE_TOKEN`; override with `--token-env`.
+
+The token must have read/write access to Issues and Issue comments for the full workflow. For Gitee, enable both `issues` and `notes` with read/write permissions; `issues` covers Issues and `notes` covers Issue comments and discussion notes. For GitHub, grant Issues read/write permission, which also covers Issue comments. Read-only permissions support only read commands and do not allow updates, comments, or Issue creation.
 
 Read commands:
 

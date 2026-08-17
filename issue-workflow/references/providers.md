@@ -11,6 +11,8 @@ Never save tokens in this skill, the repository, command history, or output. Rea
 
 Use the smallest permissions that support the requested operation. Reading Issues needs read access. Publishing a comment needs Issue/comment write access. Reading or pushing repository code is a separate Git permission and is not granted by the Issue API token automatically.
 
+For the full workflow, the token must have read/write access to Issues and Issue comments. For Gitee personal access tokens, enable both `issues` and `notes` with read/write permissions: `issues` is used for Issues and `notes` is used for Issue comments and discussion notes. For GitHub, grant Issues read/write permission; Issue comments use the same Issues permission. A read-only token can only support the read commands.
+
 ## Endpoint mapping
 
 | Operation | GitHub | Gitee |

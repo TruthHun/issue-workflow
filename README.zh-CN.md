@@ -1,6 +1,6 @@
 # Issue Workflow
 
-Issue Workflow 是一个 Codex Skill，用于一次性、由用户驱动的 GitHub 和 Gitee Issue 工作流。它可以筛选和读取 Issue，结合本地代码分析选中的 Issue，并在用户确认后引导修复工作。
+Issue Workflow 是一个可移植的 Skill，面向兼容 Skill 的 AI Agent 和自动化宿主环境。它用于一次性、由用户驱动的 GitHub 和 Gitee Issue 工作流，可以筛选和读取 Issue，结合本地代码分析选中的 Issue，并在用户确认后引导修复工作。
 
 English documentation（默认入口）：[README.md](README.md)
 
@@ -16,13 +16,15 @@ English documentation（默认入口）：[README.md](README.md)
 
 ## 安装与调用
 
-将 `issue-workflow/` 目录放入 Codex skills 目录，并保留其中的 `SKILL.md`、`agents/`、`references/` 和 `scripts/` 文件。然后使用以下名称调用：
+将 `issue-workflow/` 目录注册为宿主环境中的 Skill，并保留其中的 `SKILL.md`、`agents/`、`references/` 和 `scripts/` 文件。请使用宿主环境提供的 Skill 调用机制；支持 `$name` 语法的宿主可以使用以下名称调用：
 
 ```text
 $issue-workflow
 ```
 
 Skill 会先确认平台和仓库，再进行 Issue 操作。如果用户没有提供仓库，它会先检查当前 Git remote 并请求确认。
+
+核心工作流使用与宿主无关的 Markdown 编写；内置 API 辅助脚本也可以直接在 Shell 中运行，不依赖 Skill 宿主环境。
 
 ## 确认规则
 
@@ -56,12 +58,23 @@ Token 环境变量：
 
 如需使用其他环境变量，可通过 `--token-env` 指定。
 
+Token 权限要求：
+
+- 为支持读取和经过确认的写入操作，Token 必须拥有 Issue 和 Issue 评论的读写权限。
+- 对 Gitee，请同时开启 `issues` 和 `notes` 的读写权限：`issues` 用于 Issue，`notes` 用于 Issue 评论和讨论备注。
+- 对 GitHub Fine-grained Personal Access Token，请先选择目标仓库，再进入 `Repository permissions → Issues → Read and write`；Issue 评论使用同一项 Issues 权限。
+- 对 GitHub Classic Personal Access Token，私有仓库使用 `repo` scope，公开仓库使用 `public_repo` scope。
+
+具体接口权限可参考 [GitHub 官方 Fine-grained Token 权限说明](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)。
+
+仅有只读权限时只能执行读取工作流，无法更新 Issue、发布评论或创建 Issue。
+
 ## 仓库结构
 
 ```text
 issue-workflow/
 ├── SKILL.md                  # Skill 说明和确认规则
-├── agents/openai.yaml        # Agent 显示信息和默认提示词
+├── agents/openai.yaml        # 可选的 OpenAI 兼容 Agent 元数据
 ├── references/               # 平台说明和回复模板
 └── scripts/                  # Issue API 适配器和离线测试
 ```
