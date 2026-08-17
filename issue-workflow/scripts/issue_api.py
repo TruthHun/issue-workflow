@@ -72,7 +72,7 @@ def token_from_env(provider: str, token_env: str | None) -> str:
 def auth_headers(provider: str, token: str) -> dict[str, str]:
     result = {
         "Accept": "application/vnd.github+json" if provider == "github" else "application/json",
-        "User-Agent": "issue-workflow-assistant/1.0",
+        "User-Agent": "issue-workflow/1.0",
     }
     if provider == "github":
         result["Authorization"] = f"Bearer {token}"

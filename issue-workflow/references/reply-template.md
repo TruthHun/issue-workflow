@@ -5,7 +5,7 @@ These templates are structural drafts. Replace every placeholder, translate the 
 ## Defect analysis
 
 ```markdown
-<!-- issue-workflow-assistant: analysis:PROVIDER/OWNER/REPO#NUMBER -->
+<!-- issue-workflow: analysis:PROVIDER/OWNER/REPO#NUMBER -->
 
 ## Defect Analysis
 
@@ -28,7 +28,7 @@ These templates are structural drafts. Replace every placeholder, translate the 
 ## Repair plan
 
 ```markdown
-<!-- issue-workflow-assistant: plan:PROVIDER/OWNER/REPO#NUMBER -->
+<!-- issue-workflow: plan:PROVIDER/OWNER/REPO#NUMBER -->
 
 ## Repair Plan
 
@@ -49,7 +49,7 @@ These templates are structural drafts. Replace every placeholder, translate the 
 ## Repair result
 
 ```markdown
-<!-- issue-workflow-assistant: result:PROVIDER/OWNER/REPO#NUMBER -->
+<!-- issue-workflow: result:PROVIDER/OWNER/REPO#NUMBER -->
 
 ## Repair Result: STATUS
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Issue Workflow"
+  short_description: "Confirm-first GitHub/Gitee Issue analysis and repair"
+  default_prompt: "Use $issue-workflow to list, analyze, and optionally fix GitHub or Gitee Issues; ask separately before claiming, labeling, changing status, editing code, creating Issues, or publishing comments, and write Issue content in the user's conversation language unless another language is explicitly requested."

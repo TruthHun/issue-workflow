@@ -1,9 +1,9 @@
 ---
-name: issue-workflow-assistant
+name: issue-workflow
 description: "Manually handle GitHub or Gitee Issues through a confirmation-first workflow: list Issues by assignee, labels, milestone, state, optional branch, and pagination; analyze a selected Issue against the local code; confirm claiming, labels, status, code changes, comments, and optional Issue creation step by step. Use for one-time user-driven work only; never monitor, schedule, or trigger automatically. All external writes require explicit user confirmation, and Issue content follows the user's conversation language unless the user explicitly specifies another Issue language."
 ---
 
-# Issue Workflow Assistant
+# Issue Workflow
 
 ## Scope and non-negotiable boundaries
 
@@ -94,7 +94,7 @@ When the user's message is clearly a new requirement or defect but does not iden
 Use `scripts/issue_api.py`; never put a token in a URL:
 
 ```bash
-python3 /Users/truthhun/.codex/skills/issue-workflow-assistant/scripts/issue_api.py \
+python3 /Users/truthhun/.codex/skills/issue-workflow/scripts/issue_api.py \
   list --provider gitee --repo truthhun/example \
   --assignee USER --labels bug,enhancement --milestone MILESTONE \
   --state open --max-issues 20
@@ -148,7 +148,7 @@ Before publishing any comment, show:
 Use a unique marker for each comment type, for example:
 
 ```text
-<!-- issue-workflow-assistant: analysis:gitee/truthhun/example#IK952N -->
+<!-- issue-workflow: analysis:gitee/truthhun/example#IK952N -->
 ```
 
 Read existing comments before publishing. If the same type marker already exists, stop and do not duplicate the comment. During migration, also treat the legacy `issue-fix-automation` marker as an existing marker. Load `references/reply-template.md` for the three draft formats.
